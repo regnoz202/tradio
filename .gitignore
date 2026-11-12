@@ -1,0 +1,41 @@
+# Build output
+bin/
+*.syso
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.*
+
+# Wails / Task
+.task/
+.wails/
+
+# Frontend
+frontend/dist/
+frontend/node_modules/
+frontend/*.tsbuildinfo
+frontend/.vite/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Editors / IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
