@@ -1,43 +1,37 @@
-// SPDX-License-Identifier: MIT
-// Copyright (c) 2026 regnoz202
-
-// Command tradio is the desktop entry point: it creates the Wails app,
-// the main window, and registers the services exposed to the frontend.
 package main
 
 import (
 	"embed"
 	"log"
+	"os"
 
-	"github.com/wailsapp/wails/v3/pkg/application"
+	"github.com/regnoz202/tradio/internal/app/shell"
 )
 
 //go:embed all:frontend/dist
 var assets embed.FS
 
+//go:embed build/appicon.png
+var appIcon []byte
+
+//go:embed build/tray/tray.png
+var trayIcon []byte
+
+//go:embed build/tray/tray-template.png
+var trayTemplate []byte
+
+var version = "0.1.0"
+
 func main() {
-	app := application.New(application.Options{
-		Name:        "Tradio",
-		Description: "Lightweight multi-connection download manager",
-		// Services from internal/app are registered here once they exist.
-		Services: []application.Service{},
-		Assets: application.AssetOptions{
-			Handler: application.AssetFileServerFS(assets),
-		},
-		Mac: application.MacOptions{
-			ApplicationShouldTerminateAfterLastWindowClosed: true,
-		},
+	err := shell.Run(shell.RunOptions{
+		Assets:       assets,
+		Args:         os.Args[1:],
+		Version:      version,
+		AppIcon:      appIcon,
+		TrayIcon:     trayIcon,
+		TrayTemplate: trayTemplate,
 	})
-
-	app.Window.NewWithOptions(application.WebviewWindowOptions{
-		Title:            "Tradio",
-		Width:            1000,
-		Height:           618,
-		BackgroundColour: application.NewRGB(24, 24, 27),
-		URL:              "/",
-	})
-
-	if err := app.Run(); err != nil {
+	if err != nil {
 		log.Fatal(err)
 	}
 }
