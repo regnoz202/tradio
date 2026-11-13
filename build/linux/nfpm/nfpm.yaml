@@ -3,7 +3,7 @@
 #
 # The lines below are called `modelines`. See `:help modeline`
 
-name: "tradio.exe"
+name: "tradio"
 arch: ${GOARCH}
 platform: "linux"
 version: "0.1.0"
@@ -12,17 +12,17 @@ priority: "extra"
 maintainer: ${GIT_COMMITTER_NAME} <${GIT_COMMITTER_EMAIL}>
 description: "Lightweight multi-connection download manager"
 vendor: "regnoz202"
-homepage: "https://wails.io"
+homepage: "https://github.com/regnoz202/tradio"
 license: "MIT"
 release: "1"
 
 contents:
-  - src: "./bin/tradio.exe"
-    dst: "/usr/local/bin/tradio.exe"
+  - src: "./bin/tradio"
+    dst: "/usr/local/bin/tradio"
   - src: "./build/appicon.png"
-    dst: "/usr/share/icons/hicolor/128x128/apps/tradio.exe.png"
-  - src: "./build/linux/tradio.exe.desktop"
-    dst: "/usr/share/applications/tradio.exe.desktop"
+    dst: "/usr/share/icons/hicolor/128x128/apps/tradio.png"
+  - src: "./build/linux/tradio.desktop"
+    dst: "/usr/share/applications/tradio.desktop"
 
 # Default dependencies for the GTK4 + WebKitGTK 6.0 stack (Ubuntu 24.04+ / Debian 13+)
 depends:

@@ -8,7 +8,7 @@
   IgnorableNamespaces="uap3">
   
   <Identity 
-    Name="com.regnoz202.tradio"
+    Name="io.tradio.app"
     Publisher="CN=regnoz202"
     Version="0.1.0.0"
     ProcessorArchitecture="x64" />
@@ -29,7 +29,7 @@
   </Resources>
   
   <Applications>
-    <Application Id="com.regnoz202.tradio" Executable="tradio.exe" EntryPoint="Windows.FullTrustApplication">
+    <Application Id="io.tradio.app" Executable="tradio.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
         DisplayName="Tradio"
         Description="Lightweight multi-connection download manager"
