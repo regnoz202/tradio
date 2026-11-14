@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"log/slog"
 	"runtime"
+	"strings"
 	"sync"
 	"time"
 
@@ -56,10 +57,17 @@ func (d *Desktop) ChooseFolder(title, start string) (string, error) {
 		dialog.AttachToWindow(w)
 	}
 	folder, err := dialog.PromptForSingleSelection()
+	if isDialogCancel(err) {
+		return "", nil
+	}
 	if err != nil {
 		return "", fmt.Errorf("choose folder: %w", err)
 	}
 	return folder, nil
+}
+
+func isDialogCancel(err error) bool {
+	return err != nil && strings.Contains(err.Error(), "cancelled by user")
 }
 
 func (d *Desktop) OpenPath(path string) error {

@@ -1,6 +1,7 @@
 package shell
 
 import (
+	"errors"
 	"io"
 	"log/slog"
 	"os"
@@ -116,5 +117,11 @@ func TestTrayTooltipAndSpeed(t *testing.T) {
 	}
 	if joinArgs([]string{"a", "b"}) != "a\nb" {
 		t.Fatal("join args")
+	}
+}
+
+func TestDialogCancelIsNotAnError(t *testing.T) {
+	if !isDialogCancel(errors.New("cancelled by user")) || isDialogCancel(nil) || isDialogCancel(errors.New("boom")) {
+		t.Fatal("cancel detection")
 	}
 }
