@@ -47,6 +47,11 @@ export interface DownloadDTO {
     "openFolderWhenDone": boolean;
 }
 
+export interface MoveResultDTO {
+    "moved": number;
+    "failed": number;
+}
+
 export interface ProbeDTO {
     "url": string;
     "finalUrl": string;

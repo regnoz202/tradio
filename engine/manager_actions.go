@@ -30,7 +30,7 @@ func (m *Manager) Add(_ context.Context, req AddRequest) (DownloadID, error) {
 	}
 	m.downloads[d.id] = d
 	m.bus.publish(Event{Kind: EventAdded, ID: d.id, Download: d.snapshot(m.env.clock.Now())})
-	if req.StartImmediately {
+	if req.StartImmediately && !m.relocating {
 		return d.id, m.startLocked(d)
 	}
 	m.scheduleLocked()
@@ -56,7 +56,7 @@ func (m *Manager) runningCountLocked() int {
 }
 
 func (m *Manager) scheduleLocked() {
-	if m.closed {
+	if m.closed || m.relocating {
 		return
 	}
 	free := m.env.currentLimits().MaxConcurrentDownloads - m.runningCountLocked()
@@ -87,6 +87,9 @@ func (m *Manager) sortedLocked(status Status) []*download {
 func (m *Manager) startLocked(d *download) error {
 	if m.closed {
 		return ErrShutdown
+	}
+	if m.relocating {
+		return ErrRelocating
 	}
 	d.mu.Lock()
 	to := StatusProbing

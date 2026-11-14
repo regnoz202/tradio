@@ -101,3 +101,8 @@ export interface Settings {
 export const activeStatuses: Status[] = ["queued", "probing", "downloading", "paused"];
 
 export type MenuAction = "open" | "reveal" | "copy" | "pause" | "resume" | "retry" | "restart" | "startNow" | "remove" | "removeDelete";
+
+export interface MoveResult {
+  moved: number;
+  failed: number;
+}

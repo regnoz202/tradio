@@ -418,3 +418,56 @@ func newTestBridgeRunner(t *testing.T, core *Core, dir string) *BridgeRunner {
 func bridgeRequest(url string) bridge.Request {
 	return bridge.Request{URL: url, Cookies: "a=b", Referrer: "https://ref.test/", UserAgent: "UA/1", FileName: "named.zip"}
 }
+
+type recordingPicker struct {
+	*fakePlatform
+	start string
+}
+
+func (r *recordingPicker) ChooseFolder(_ string, start string) (string, error) {
+	r.start = start
+	return "", nil
+}
+
+func TestChooseFolderStartsAtExistingFolder(t *testing.T) {
+	f := newFixture(t)
+	picker := &recordingPicker{fakePlatform: f.platform}
+	f.core.platform = picker
+	svc := NewSettingsService(f.core, nil)
+	if _, err := svc.ChooseFolder(); err != nil {
+		t.Fatal(err)
+	}
+	if picker.start != filepath.Dir(f.root) {
+		t.Fatalf("picker started at %q, want existing parent %q", picker.start, filepath.Dir(f.root))
+	}
+}
+
+func TestMoveDownloadsService(t *testing.T) {
+	f := newFixture(t)
+	srv := rangedServer(t, 1<<20)
+	downloads := NewDownloadService(f.core)
+	id, err := downloads.Add(AddDTO{URL: srv.FileURL(), StartNow: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	waitFor(t, func() bool { d, _ := downloads.Get(id); return d.Status == "completed" })
+	svc := NewSettingsService(f.core, nil)
+	newRoot := filepath.Join(t.TempDir(), "Moved")
+	result, err := svc.MoveDownloads(f.root, newRoot)
+	if err != nil || result.Moved != 1 || result.Failed != 0 {
+		t.Fatalf("result %+v err %v", result, err)
+	}
+	d, _ := downloads.Get(id)
+	if d.Directory != filepath.Join(newRoot, "Archives") {
+		t.Fatalf("directory %s", d.Directory)
+	}
+	if _, err := svc.MoveDownloads("", newRoot); err == nil {
+		t.Fatal("empty root must be rejected")
+	}
+	ctx, cancel := ShutdownContext()
+	defer cancel()
+	_ = f.core.Stop(ctx)
+	if _, err := svc.MoveDownloads(newRoot, f.root); err == nil {
+		t.Fatal("move after shutdown must fail")
+	}
+}

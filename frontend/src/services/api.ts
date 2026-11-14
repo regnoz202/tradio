@@ -1,5 +1,5 @@
 import { DownloadService, SettingsService, SystemService } from "../../bindings/github.com/regnoz202/tradio/internal/app";
-import type { AddRequest, AddResult, ClipboardPrompt, Download, ProbeResult, Settings } from "../types";
+import type { AddRequest, AddResult, ClipboardPrompt, Download, MoveResult, ProbeResult, Settings } from "../types";
 
 export const downloadsApi = {
   list: async (): Promise<Download[]> => (await DownloadService.List()) as Download[],
@@ -27,6 +27,7 @@ export const settingsApi = {
   pairingToken: (): Promise<string> => SettingsService.PairingToken(),
   resetPairing: (): Promise<string> => SettingsService.ResetPairing(),
   extensionConnected: (): Promise<boolean> => SettingsService.ExtensionConnected(),
+  moveDownloads: async (oldRoot: string, newRoot: string): Promise<MoveResult> => (await SettingsService.MoveDownloads(oldRoot, newRoot)) as MoveResult,
 };
 
 export const systemApi = {
@@ -38,8 +39,4 @@ export const systemApi = {
   quit: (): Promise<void> => SystemService.Quit(),
 };
 
-export function errorKeyOf(error: unknown): string {
-  const message = error instanceof Error ? error.message : typeof error === "string" ? error : "";
-  const match = /errors\.[a-z0-9_]+/.exec(message);
-  return match ? match[0] : "errors.unknown";
-}
+export { errorKeyOf } from "../utils/errors";

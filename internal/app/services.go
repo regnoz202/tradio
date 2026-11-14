@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/regnoz202/tradio/engine"
+	"github.com/regnoz202/tradio/internal/paths"
 	"github.com/regnoz202/tradio/internal/settings"
 )
 
@@ -166,11 +167,31 @@ func (s *SettingsService) Save(next settings.Settings) (settings.Settings, error
 
 func (s *SettingsService) ChooseFolder() (string, error) {
 	current := s.core.settings.Get()
-	folder, err := s.core.platform.ChooseFolder(TextFor(current.Language).ChooseFolder, current.DownloadRoot)
+	folder, err := s.core.platform.ChooseFolder(TextFor(current.Language).ChooseFolder, paths.ExistingAncestor(current.DownloadRoot))
 	if err != nil {
+		s.core.logger.Warn("open folder picker", "error", err)
 		return "", errors.New("errors.folder_picker")
 	}
 	return folder, nil
+}
+
+type MoveResultDTO struct {
+	Moved  int `json:"moved"`
+	Failed int `json:"failed"`
+}
+
+func (s *SettingsService) MoveDownloads(oldRoot, newRoot string) (MoveResultDTO, error) {
+	if oldRoot == "" || newRoot == "" {
+		return MoveResultDTO{}, errors.New("errors.invalid_action")
+	}
+	result, err := s.core.manager.Relocate(context.Background(), oldRoot, newRoot)
+	if errors.Is(err, engine.ErrRelocating) {
+		return MoveResultDTO{}, errors.New("errors.move_in_progress")
+	}
+	if err != nil {
+		return MoveResultDTO{}, serviceError(err)
+	}
+	return MoveResultDTO{Moved: result.Moved, Failed: len(result.Failed)}, nil
 }
 
 func (s *SettingsService) DefaultDownloadRoot() string { return s.core.settings.DefaultRoot() }

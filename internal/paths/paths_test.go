@@ -102,3 +102,22 @@ func TestEnsureWritableDir(t *testing.T) {
 		t.Fatal("expected error")
 	}
 }
+
+func TestExistingAncestor(t *testing.T) {
+	base := filepath.Clean(t.TempDir())
+	missing := filepath.Join(base, "Tradio Downloads", "Video")
+	if got := ExistingAncestor(missing); got != base {
+		t.Fatalf("got %q, want %q", got, base)
+	}
+	if got := ExistingAncestor(base); got != base {
+		t.Fatalf("existing folder: got %q", got)
+	}
+	file := filepath.Join(base, "file.txt")
+	_ = os.WriteFile(file, nil, 0o600)
+	if got := ExistingAncestor(filepath.Join(file, "x")); got != base {
+		t.Fatalf("file parent: got %q", got)
+	}
+	if got := ExistingAncestor(""); got != "" {
+		t.Fatalf("empty: got %q", got)
+	}
+}

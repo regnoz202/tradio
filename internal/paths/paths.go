@@ -99,3 +99,20 @@ func EnsureWritableDir(dir string) error {
 	_ = os.Remove(name)
 	return nil
 }
+
+func ExistingAncestor(path string) string {
+	if path == "" {
+		return ""
+	}
+	current := filepath.Clean(path)
+	for {
+		if info, err := os.Stat(current); err == nil && info.IsDir() {
+			return current
+		}
+		parent := filepath.Dir(current)
+		if parent == current {
+			return ""
+		}
+		current = parent
+	}
+}

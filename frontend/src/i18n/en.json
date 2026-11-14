@@ -200,7 +200,10 @@
     "tokenCopied": "Token copied",
     "completed": "{name} finished",
     "failed": "{name} failed",
-    "dismiss": "Dismiss notification"
+    "dismiss": "Dismiss notification",
+    "moving": "Moving downloads…",
+    "moved": "Moved {count} downloads",
+    "moveFailed": "{count} downloads could not be moved and stay in the old folder."
   },
   "clipboard": {
     "question": "Download {name}?",
@@ -256,7 +259,11 @@
     "comingSoon": "Coming soon",
     "density": "Row density",
     "comfortable": "Comfortable",
-    "compact": "Compact"
+    "compact": "Compact",
+    "moveTitle": "Move existing downloads?",
+    "moveBody": "{count} downloads in {from} will be moved to {to}. Running downloads pause for a moment and continue in the new folder. Other files in the old folder stay where they are.",
+    "moveConfirm": "Move downloads",
+    "moveKeep": "Keep them where they are"
   },
   "errors": {
     "source_changed": "The file on the server changed since this download started. Restart it from zero to get the new version.",
@@ -279,6 +286,7 @@
     "settings_not_saved": "Settings could not be saved. Check that the configuration folder is writable.",
     "folder_picker": "The folder picker could not be opened.",
     "pairing_reset": "A new pairing token could not be created.",
-    "unknown": "Something went wrong. Try again."
+    "unknown": "Something went wrong. Try again.",
+    "move_in_progress": "Downloads are already being moved. Wait until that finishes."
   }
 }

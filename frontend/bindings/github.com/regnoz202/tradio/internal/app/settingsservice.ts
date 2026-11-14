@@ -9,6 +9,10 @@ import { Call as $Call, CancellablePromise as $CancellablePromise } from "@wails
 // @ts-ignore: Unused imports
 import * as settings$0 from "../settings/models.js";
 
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore: Unused imports
+import * as $models from "./models.js";
+
 export function ChooseFolder(): $CancellablePromise<string> {
     return $Call.ByID(2614694448);
 }
@@ -23,6 +27,10 @@ export function ExtensionConnected(): $CancellablePromise<boolean> {
 
 export function Get(): $CancellablePromise<settings$0.Settings> {
     return $Call.ByID(2755607075);
+}
+
+export function MoveDownloads(oldRoot: string, newRoot: string): $CancellablePromise<$models.MoveResultDTO> {
+    return $Call.ByID(2255658377, oldRoot, newRoot);
 }
 
 export function PairingToken(): $CancellablePromise<string> {

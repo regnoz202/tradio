@@ -15,6 +15,7 @@ export type {
     AddResultDTO,
     ClipboardPromptDTO,
     DownloadDTO,
+    MoveResultDTO,
     ProbeDTO,
     SegmentDTO
 } from "./models.js";

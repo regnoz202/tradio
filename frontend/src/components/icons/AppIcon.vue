@@ -4,7 +4,7 @@ import { computed } from "vue";
 const paths: Record<string, string[]> = {
   download: ["M12 4v11", "M7 10l5 5 5-5", "M5 20h14"],
   pause: ["M9 5v14", "M15 5v14"],
-  play: ["M8 5l11 7-11 7z"],
+  play: ["M7 5l11 7-11 7z"],
   plus: ["M12 5v14", "M5 12h14"],
   search: ["M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z", "M20 20l-4-4"],
   list: ["M4 6h16", "M4 12h16", "M4 18h16"],

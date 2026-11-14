@@ -108,6 +108,17 @@ pinned Wails version. Newest decisions are appended at the end of each section.
 - **Installers:** `wails3 package` on Windows needs NSIS (`makensis`), which is not installed on the
   development machine; installers are still to be built per OS.
 
+- **Folder picker start folder:** Wails' Windows dialog refuses to open when its start folder
+  does not exist, and `Tradio Downloads` only exists after the first download. The picker now
+  starts at the nearest existing parent folder.
+- **Moving downloads when the download folder changes** (requested by the owner, 2026-11-14;
+  not in SPEC v1). After a new folder is chosen, Tradio asks before moving. It moves only what it
+  owns under the old folder — completed files and `.tradio-part` files of unfinished downloads —
+  keeping the same sub-folders (`Video`, `Music`, …). Running downloads are paused, moved and
+  resumed; nothing starts while the move runs. Names never overwrite (`name (1)`), moves across
+  drives copy, fsync and compare sizes before deleting the original, and emptied old folders are
+  removed. Files Tradio did not create stay where they are.
+
 ## Measurements
 
 - **RAM with the window closed to tray** (Windows 10 Pro 22H2, 1280×800 window, two finished

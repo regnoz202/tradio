@@ -200,7 +200,10 @@
     "tokenCopied": "Token disalin",
     "completed": "{name} selesai",
     "failed": "{name} gagal",
-    "dismiss": "Tutup notifikasi"
+    "dismiss": "Tutup notifikasi",
+    "moving": "Memindahkan unduhan…",
+    "moved": "{count} unduhan dipindahkan",
+    "moveFailed": "{count} unduhan tidak bisa dipindahkan dan tetap di folder lama."
   },
   "clipboard": {
     "question": "Unduh {name}?",
@@ -256,7 +259,11 @@
     "comingSoon": "Segera hadir",
     "density": "Kerapatan baris",
     "comfortable": "Lega",
-    "compact": "Rapat"
+    "compact": "Rapat",
+    "moveTitle": "Pindahkan unduhan yang ada?",
+    "moveBody": "{count} unduhan di {from} akan dipindahkan ke {to}. Unduhan yang sedang berjalan dijeda sebentar lalu dilanjutkan di folder baru. File lain di folder lama tidak disentuh.",
+    "moveConfirm": "Pindahkan unduhan",
+    "moveKeep": "Biarkan di tempatnya"
   },
   "errors": {
     "source_changed": "File di server berubah sejak unduhan ini dimulai. Mulai ulang dari nol untuk mendapatkan versi baru.",
@@ -279,6 +286,7 @@
     "settings_not_saved": "Pengaturan tidak bisa disimpan. Pastikan folder konfigurasi bisa ditulis.",
     "folder_picker": "Pemilih folder tidak bisa dibuka.",
     "pairing_reset": "Token pemasangan baru tidak bisa dibuat.",
-    "unknown": "Terjadi kesalahan. Coba lagi."
+    "unknown": "Terjadi kesalahan. Coba lagi.",
+    "move_in_progress": "Unduhan sedang dipindahkan. Tunggu sampai selesai."
   }
 }

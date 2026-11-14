@@ -8,6 +8,8 @@ import { useToasts } from "../stores/toasts";
 import { useI18n } from "../i18n/useI18n";
 import { errorKeyOf, settingsApi, systemApi } from "../services/api";
 import { errorMessage } from "../utils/errors";
+import { changeDownloadRoot } from "../relocation";
+import type { RootChange } from "../relocation";
 
 const store = useSettings();
 const toasts = useToasts();
@@ -52,11 +54,21 @@ function toggle(key: keyof Settings, event: Event): void {
   void update({ [key]: (event.target as HTMLInputElement).checked } as Partial<Settings>);
 }
 
+const rootChange: RootChange = {
+  saveRoot: (root) => update({ downloadRoot: root }),
+  move: settingsApi.moveDownloads,
+};
+
+async function switchRoot(next: string): Promise<void> {
+  const previous = store.current.value?.downloadRoot ?? "";
+  await changeDownloadRoot(previous, next, rootChange);
+}
+
 async function chooseFolder(): Promise<void> {
   try {
     const folder = await settingsApi.chooseFolder();
     if (folder) {
-      await update({ downloadRoot: folder });
+      await switchRoot(folder);
     }
   } catch (error) {
     toasts.push(errorMessage(errorKeyOf(error)), { tone: "error" });
@@ -64,7 +76,11 @@ async function chooseFolder(): Promise<void> {
 }
 
 async function resetFolder(): Promise<void> {
-  await update({ downloadRoot: await settingsApi.defaultDownloadRoot() });
+  try {
+    await switchRoot(await settingsApi.defaultDownloadRoot());
+  } catch (error) {
+    toasts.push(errorMessage(errorKeyOf(error)), { tone: "error" });
+  }
 }
 
 async function copyToken(): Promise<void> {

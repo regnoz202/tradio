@@ -43,6 +43,7 @@ type Manager struct {
 	stop             context.CancelFunc
 	wg               sync.WaitGroup
 	closed           bool
+	relocating       bool
 	progressInterval time.Duration
 	cancelTimeout    time.Duration
 	progressStop     chan struct{}

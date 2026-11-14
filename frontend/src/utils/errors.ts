@@ -24,3 +24,9 @@ export function errorMessage(code: string, context: ErrorContext = {}): string {
   const httpCode = code.replace(/^errors\./, "").replace(/^http_/, "");
   return translate(key, { folder: context.folder ?? "", needed: context.needed ?? "", code: httpCode });
 }
+
+export function errorKeyOf(error: unknown): string {
+  const message = error instanceof Error ? error.message : typeof error === "string" ? error : "";
+  const match = /errors\.[a-z0-9_]+/.exec(message);
+  return match ? match[0] : "errors.unknown";
+}

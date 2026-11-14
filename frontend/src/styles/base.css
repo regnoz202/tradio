@@ -130,6 +130,10 @@ input[type="radio"] {
 }
 
 .btn-round {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
   width: 42px;
   height: 42px;
   padding: 0;
