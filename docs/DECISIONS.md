@@ -100,11 +100,21 @@ pinned Wails version. Newest decisions are appended at the end of each section.
   `Content-Type` returns 415. The extension counts as "Connected" when it made an authorized
   request in the last two minutes.
 
+- **Extension packaging:** one TypeScript source bundled by esbuild into `dist/chromium`
+  (service worker, ES module) and `dist/firefox` (background script). When a handoff fails the
+  extension restarts the download in the browser and ignores that URL for 60 s so it is not
+  intercepted again. Firefox treats host permissions as optional, so the user must allow them once
+  (documented in `extension/README.md`).
+- **Installers:** `wails3 package` on Windows needs NSIS (`makensis`), which is not installed on the
+  development machine; installers are still to be built per OS.
+
 ## Measurements
 
 - **RAM with the window closed to tray** (Windows 10 Pro 22H2, 1280×800 window, two finished
   downloads in the list): process working set 41.7 MB, private bytes 59.6 MB; the WebView2 browser
   processes exit when the window closes. Target (< 50 MB) met. Measured 2026-11-14.
+- **Extension endpoint on the running app:** web-page Origin → 403, missing token → 401, valid
+  request with cookies/referrer/user agent → 201 and the file downloaded.
 - **Real download through the UI** (local server limited to 1 MB/s per connection, 60 MB):
   8 connections, SHA-256 identical to the source. Killing the process mid-download and restarting
   resumed from the saved offsets.

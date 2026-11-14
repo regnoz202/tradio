@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tradio</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <img src="icons/icon-32.png" width="24" height="24" alt="" />
+      <h1>Tradio</h1>
+    </header>
+    <p id="status" class="status" role="status" data-state="checking"></p>
+    <div id="last-error-row">
+      <p id="last-error" class="error" hidden></p>
+      <button id="dismiss-error" type="button" class="link" data-i18n="dismiss"></button>
+    </div>
+
+    <label class="field">
+      <span data-i18n="tokenLabel"></span>
+      <input id="token" type="password" autocomplete="off" spellcheck="false" data-i18n-placeholder="tokenPlaceholder" />
+    </label>
+    <div class="row">
+      <button id="save-token" type="button" class="primary" data-i18n="save"></button>
+      <button id="test" type="button" data-i18n="test"></button>
+      <span id="saved" class="saved" data-i18n="saved" hidden></span>
+    </div>
+
+    <label class="toggle">
+      <input id="enabled" type="checkbox" />
+      <span data-i18n="toggleLabel"></span>
+    </label>
+
+    <label class="field inline">
+      <span data-i18n="thresholdLabel"></span>
+      <input id="threshold" type="number" min="0" step="0.5" />
+    </label>
+
+    <label class="field">
+      <span data-i18n="excludeLabel"></span>
+      <textarea id="exclude" rows="3" spellcheck="false" data-i18n-placeholder="excludePlaceholder"></textarea>
+      <small data-i18n="excludeHint"></small>
+    </label>
+    <script src="popup.js"></script>
+  </body>
+</html>

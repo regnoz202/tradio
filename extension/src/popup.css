@@ -1,0 +1,154 @@
+:root {
+  color-scheme: dark;
+  --bg: #111214;
+  --card: #18191d;
+  --input: #16171a;
+  --border: #2a2b30;
+  --text: #f2f2f4;
+  --muted: #a1a2aa;
+  --accent: #7c4dff;
+  --accent-text: #a47bff;
+  --ok: #5fd38d;
+  --warn: #f4b26b;
+  --bad: #f7838a;
+}
+
+body {
+  width: 320px;
+  margin: 0;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 "Segoe UI", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.status {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.status[data-state="connected"] { color: var(--ok); }
+.status[data-state="not-paired"] { color: var(--warn); }
+.status[data-state="not-running"] { color: var(--bad); }
+
+.error {
+  margin: 0;
+  color: var(--bad);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+#last-error-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+#last-error[hidden] + .link {
+  display: none;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.field.inline {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.field.inline input {
+  width: 80px;
+}
+
+small {
+  color: var(--muted);
+}
+
+input,
+textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+button.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.saved {
+  color: var(--ok);
+  font-size: 13px;
+}

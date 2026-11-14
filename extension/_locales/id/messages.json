@@ -1,0 +1,64 @@
+{
+  "extName": {
+    "message": "Tradio"
+  },
+  "extDescription": {
+    "message": "Kirim unduhan ke pengelola unduhan Tradio."
+  },
+  "menuDownloadWithTradio": {
+    "message": "Unduh dengan Tradio"
+  },
+  "statusChecking": {
+    "message": "Memeriksa Tradio…"
+  },
+  "statusConnected": {
+    "message": "Terhubung"
+  },
+  "statusNotRunning": {
+    "message": "Tradio tidak berjalan"
+  },
+  "statusNotPaired": {
+    "message": "Belum dipasangkan — tempel token dari Pengaturan Tradio"
+  },
+  "tokenLabel": {
+    "message": "Token pemasangan"
+  },
+  "tokenPlaceholder": {
+    "message": "Tempel token dari Tradio → Pengaturan → Tangkapan"
+  },
+  "save": {
+    "message": "Simpan"
+  },
+  "test": {
+    "message": "Uji"
+  },
+  "saved": {
+    "message": "Tersimpan"
+  },
+  "dismiss": {
+    "message": "Tutup"
+  },
+  "toggleLabel": {
+    "message": "Kirim unduhan ke Tradio"
+  },
+  "thresholdLabel": {
+    "message": "Hanya file lebih besar dari (MB)"
+  },
+  "excludeLabel": {
+    "message": "Jangan kirim unduhan dari"
+  },
+  "excludePlaceholder": {
+    "message": "contoh.com"
+  },
+  "excludeHint": {
+    "message": "Satu domain per baris. Subdomain ikut tercakup."
+  },
+  "lastError": {
+    "message": "Pengiriman terakhir gagal ($DETAIL$). Browser mengunduh file itu sebagai gantinya.",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  }
+}

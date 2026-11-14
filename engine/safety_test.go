@@ -144,7 +144,12 @@ func TestDiskFullDuringWrite(t *testing.T) {
 	if snap.ErrorCode != CodeDiskFull {
 		t.Fatalf("status %s code %s", snap.Status, snap.ErrorCode)
 	}
+	deadline := time.Now().Add(10 * time.Second)
 	saved, ok := h.store.get(id)
+	for (!ok || saved.Status != StatusFailed) && time.Now().Before(deadline) {
+		time.Sleep(2 * time.Millisecond)
+		saved, ok = h.store.get(id)
+	}
 	if !ok || saved.Status != StatusFailed || saved.ErrorCode != CodeDiskFull {
 		t.Fatalf("state not saved: %+v", saved)
 	}

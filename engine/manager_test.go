@@ -453,6 +453,11 @@ func TestHistoryWithoutSegmentsIsRestored(t *testing.T) {
 	if !ok || snap.Status != StatusCompleted || snap.Downloaded != 10<<20 {
 		t.Fatalf("completed download from history not restored: ok=%v %+v", ok, snap)
 	}
+	for _, seg := range snap.Segments {
+		if seg.Current != seg.End || seg.State != SegmentFinished {
+			t.Fatalf("restored completed download shows unfinished segment %+v", seg)
+		}
+	}
 }
 
 func TestSpeedLimitChangeAppliesToRunningDownload(t *testing.T) {

@@ -217,11 +217,15 @@ func (d *download) streamSegmentLocked(now time.Time) []SegmentSnapshot {
 	if !d.prepared || d.size < 0 {
 		return nil
 	}
-	snap := SegmentSnapshot{Start: 0, Current: d.streamed, End: d.size, State: SegmentWaiting}
+	current := d.streamed
+	if d.status == StatusCompleted {
+		current = d.size
+	}
+	snap := SegmentSnapshot{Start: 0, Current: current, End: d.size, State: SegmentWaiting}
 	for _, w := range d.workers {
 		snap.State, snap.Speed = SegmentActive, w.speed.Rate(now)
 	}
-	if d.streamed >= d.size {
+	if current >= d.size {
 		snap.State = SegmentFinished
 	}
 	return []SegmentSnapshot{snap}
