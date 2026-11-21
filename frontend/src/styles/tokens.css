@@ -1,0 +1,52 @@
+:root {
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+
+  --bg-app: #111214;
+  --bg-deep: #0F1012;
+  --bg-card: #18191D;
+  --bg-card-header: #1C1D21;
+  --bg-input: #16171A;
+  --bg-chip: #202126;
+  --border-card: #26272C;
+  --border-control: #2A2B30;
+  --border-row: #23242A;
+  --border-danger: #4A2A30;
+  --track: #2A2B31;
+
+  --text-primary: #F2F2F4;
+  --text-strong: #E4E4E8;
+  --text-secondary: #C9CAD0;
+  --text-muted: #A1A2AA;
+  --text-faint: #8A8B93;
+
+  --accent: #7C4DFF;
+  --accent-text: #A47BFF;
+  --accent-text-strong: #B794FF;
+  --accent-hover: #C2A6FF;
+  --accent-soft: rgba(124, 77, 255, 0.10);
+  --accent-row: rgba(124, 77, 255, 0.07);
+  --accent-tile: linear-gradient(135deg, #A97CFF, #7C4DFF);
+  --glow: radial-gradient(700px 460px at 100% 100%, rgba(124, 77, 255, 0.16), transparent 70%);
+
+  --status-downloading: #8B5CF6;  --status-downloading-text: #B794FF;
+  --status-paused: #E08E3C;       --status-paused-text: #F4B26B;
+  --status-queued: #5B5D66;       --status-queued-text: #C9CAD0;
+  --status-completed: #3BAA6A;    --status-completed-text: #5FD38D;
+  --status-failed: #E0565F;       --status-failed-text: #F7838A;
+  --map-writing: #E9DDFF;
+
+  --cat-video: #6D7CFF; --cat-music: #E0566F; --cat-documents: #4AA3F0;
+  --cat-archives: #E08E3C; --cat-programs: #8B5CF6; --cat-other: #A1A2AA;
+
+  --radius-card: 12px;
+  --radius-control: 10px;
+  --radius-tile: 8px;
+  --radius-bar: 4px;
+  --radius-dialog: 16px;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px;
+
+  --shadow-dialog: 0 18px 40px rgba(0, 0, 0, 0.5);
+  --focus-ring: 0 0 0 2px var(--bg-app), 0 0 0 4px var(--accent-text);
+}

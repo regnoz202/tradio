@@ -39,3 +39,8 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Test coverage
+frontend/coverage/
+extension/dist/
+extension/node_modules/

@@ -7,7 +7,7 @@ version: '3'
 info:
   companyName: "regnoz202" # The name of the company
   productName: "Tradio" # The name of the application
-  productIdentifier: "com.regnoz202.tradio" # The unique product identifier
+  productIdentifier: "io.tradio.app" # The unique product identifier
   description: "Lightweight multi-connection download manager" # The application description
   copyright: "Copyright (c) 2026 regnoz202" # Copyright text
   comments: "Open source, MIT licensed" # Comments

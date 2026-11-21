@@ -1,0 +1,64 @@
+{
+  "extName": {
+    "message": "Tradio"
+  },
+  "extDescription": {
+    "message": "Send downloads to the Tradio download manager."
+  },
+  "menuDownloadWithTradio": {
+    "message": "Download with Tradio"
+  },
+  "statusChecking": {
+    "message": "Checking Tradio…"
+  },
+  "statusConnected": {
+    "message": "Connected"
+  },
+  "statusNotRunning": {
+    "message": "Tradio not running"
+  },
+  "statusNotPaired": {
+    "message": "Not paired — paste the token from Tradio Settings"
+  },
+  "tokenLabel": {
+    "message": "Pairing token"
+  },
+  "tokenPlaceholder": {
+    "message": "Paste the token from Tradio → Settings → Capture"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "test": {
+    "message": "Test"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "dismiss": {
+    "message": "Dismiss"
+  },
+  "toggleLabel": {
+    "message": "Send downloads to Tradio"
+  },
+  "thresholdLabel": {
+    "message": "Only files larger than (MB)"
+  },
+  "excludeLabel": {
+    "message": "Never send downloads from"
+  },
+  "excludePlaceholder": {
+    "message": "example.com"
+  },
+  "excludeHint": {
+    "message": "One domain per line. Subdomains are included."
+  },
+  "lastError": {
+    "message": "Last handoff failed ($DETAIL$). The browser downloaded the file instead.",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  }
+}

@@ -1,11 +1,8 @@
-// SPDX-License-Identifier: MIT
-// Copyright (c) 2026 regnoz202
-
+/// <reference types="vitest/config" />
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import wails from "@wailsio/runtime/plugins/vite";
 
-// https://vitejs.dev/config/
 export default defineConfig({
   server: {
     host: "127.0.0.1",
@@ -13,4 +10,14 @@ export default defineConfig({
     strictPort: true,
   },
   plugins: [vue(), wails("./bindings")],
+  test: {
+    environment: "jsdom",
+    include: ["src/**/*.test.ts"],
+    coverage: {
+      provider: "v8",
+      include: ["src/stores/**/*.ts", "src/utils/**/*.ts", "src/relocation.ts"],
+      exclude: ["src/**/*.test.ts"],
+      thresholds: { statements: 80, branches: 80, functions: 80, lines: 80 },
+    },
+  },
 });

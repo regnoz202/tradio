@@ -25,7 +25,7 @@
         </Capabilities>
         <Applications>
             <Application
-                Id="com.regnoz202.tradio"
+                Id="io.tradio.app"
                 Description="Lightweight multi-connection download manager"
                 DisplayName="Tradio"
                 ExecutableName="tradio.exe"

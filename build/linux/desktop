@@ -3,11 +3,11 @@ Version=1.0
 Name=Tradio
 Comment=Lightweight multi-connection download manager
 # The Exec line includes %u to pass the URL to the application
-Exec=/usr/local/bin/tradio.exe %u
+Exec=/usr/local/bin/tradio %u
 Terminal=false
 Type=Application
-Icon=tradio.exe
-Categories=Utility;
-StartupWMClass=tradio.exe
+Icon=tradio
+Categories=Network;FileTransfer;Utility;
+StartupWMClass=tradio
 
  

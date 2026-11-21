@@ -1,163 +1,88 @@
 # CLAUDE.md — Tradio
 
-Panduan untuk Claude Code saat bekerja di repo ini. **Fase saat ini: setup project saja.**
-Fitur aplikasi (segmentasi dinamis, resume, UI download list, integrasi browser) akan
-dijelaskan di dokumen terpisah — jangan implementasikan fitur di luar scope setup.
+Tradio is a cross-platform desktop download manager (Windows, Linux, macOS) built with
+**Go + Wails v3 + Vue 3 + TypeScript**. Its core job: download files **faster than a web
+browser** by using multiple HTTP connections with IDM-style dynamic segmentation, and never
+lose or corrupt the user's data.
 
-## Ringkasan Project
+The project skeleton already exists (created with Wails v3, Vue + TS template). Build the app
+inside it. Do not re-initialize the project.
 
-Download manager desktop ala IDM: multi-koneksi HTTP Range, ringan, open source.
+## Read these first, in this order
 
-- **Target OS:** Windows 10/11, Linux (distro mayor: Ubuntu/Debian, Fedora, Arch), macOS (Intel + Apple Silicon)
-- **Prioritas:** ringan (RAM & binary kecil) > fitur. Minim dependensi pihak ketiga.
-- **Pemakaian:** pribadi, open source.
+1. `docs/SPEC.md` — what the app does, every feature and edge case
+2. `docs/ARCHITECTURE.md` — packages, interfaces, data flow, persistence
+3. `docs/DESIGN.md` — visual design: tokens, layouts, every screen
+4. `docs/TESTING.md` — mandatory tests (a feature is not done until its tests pass)
+5. `docs/BUILD_PLAN.md` — the phases to implement, in order, with acceptance criteria
+6. `docs/EXTENSION.md` — the browser extension (built in phase 7)
 
-## Stack
+If two documents disagree, the priority is: SPEC > TESTING > ARCHITECTURE > DESIGN > BUILD_PLAN.
+If something is unspecified, choose the simplest option that keeps user data safe, then add a
+line to `docs/DECISIONS.md` (create it) describing the choice.
 
-| Layer | Pilihan | Catatan |
-|---|---|---|
-| Bahasa backend | Go ≥ 1.26 (dituntut Wails v3.1.0, set di `go.mod`) | |
-| Desktop framework | Wails **v3** | Pin versi pasti di `go.mod`, jangan `@latest` |
-| Frontend | Vue 3 + TypeScript + Vite | Template `vue` (Vue + TS) dari Wails |
-| Package manager JS | npm | |
-| Task runner | Taskfile (`task`) | Bawaan template Wails v3 |
-| CI | — | Ditunda. Jangan buat `.github/workflows/` sampai owner minta |
+## Design reference
 
-**Jangan** menambahkan: Electron, Tauri, framework CSS berat, state management library
-(Pinia baru boleh jika memang dibutuhkan nanti), atau ORM/database server.
+- Live design canvas: https://claude.ai/artifact/6JMKW7LFk8SaQGMRugSTFw
+- The canvas may be private or need a browser to render. `docs/DESIGN.md` contains everything
+  needed to build the UI without opening the link. If screenshots exist in `docs/design/`, use them too.
+- The canvas still shows the working name "GDM". The product name is **Tradio** everywhere.
 
-## Prasyarat Lingkungan
+## Non-negotiable rules
 
-Semua OS:
-- Go (stable terbaru)
-- Node.js LTS + npm
-- Wails v3 CLI: `go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0`
-- Task: `go install github.com/go-task/task/v3/cmd/task@latest`
-- Verifikasi: `wails3 doctor`
+### Data safety (highest priority)
+- Never overwrite an existing user file. Resolve name collisions (`name (1).ext`).
+- Never mark bytes as downloaded unless they were written **and** flushed (`fsync`) to disk.
+- Never write outside a segment's byte range, even if the server sends extra bytes.
+- If the remote file changed (ETag / Last-Modified / size mismatch, or `If-Range` returns 200),
+  stop and report; never stitch two different versions into one file.
+- Partial files use the suffix `.tradio-part`; the final name appears only after the file is complete
+  and verified.
+- All state/settings files are written atomically (write temp → fsync → rename).
 
-Per OS:
-- **Windows:** WebView2 Runtime (sudah ada di Win10/11). Tambahkan folder project & `%LocalAppData%\go-build` ke exclusion Windows Defender agar build tidak lambat.
-- **Linux (Debian/Ubuntu):** `sudo apt install build-essential pkg-config libgtk-3-dev libwebkit2gtk-4.1-dev`
-- **Linux (Fedora):** `sudo dnf install gcc pkgconf-pkg-config gtk3-devel webkit2gtk4.1-devel`
-- **Linux (Arch):** `sudo pacman -S base-devel gtk3 webkit2gtk-4.1`
-- **macOS:** Xcode Command Line Tools (`xcode-select --install`)
+### Code style
+- **All identifiers in English**: Go packages, types, functions, variables, constants, file names,
+  TypeScript/Vue names, CSS classes, i18n keys, event names, JSON fields.
+- **No documentation comments in code.** Explanations live in `docs/*.md`. Code must be readable
+  through naming and small functions. Allowed exceptions only: build tags (`//go:build`),
+  `//go:generate`, and `// eslint-disable-next-line <rule>` with a concrete reason in `docs/DECISIONS.md`.
+- Go: `gofmt`, `go vet`, and `staticcheck` clean. Functions ≤ ~50 lines; files ≤ ~400 lines.
+  Wrap errors with context: `fmt.Errorf("open part file: %w", err)`. No `panic` on user input or I/O.
+  Every network/disk operation takes a `context.Context`.
+- Prefer the standard library. Allowed extra Go modules: Wails v3, `golang.org/x/time/rate`,
+  `golang.org/x/sys`. Anything else needs a line in `docs/DECISIONS.md` with the reason.
+- Frontend: Vue 3 `<script setup lang="ts">`, Composition API, strict TypeScript (`"strict": true`,
+  no `any`). No UI component library, no CSS framework. State in small composables/stores in
+  `frontend/src/stores/` (Pinia is allowed if state grows; justify in DECISIONS).
+- User-facing text never hard-coded in components: always through i18n keys (`en` default, `id` second).
 
-## Inisialisasi Project (sudah dilakukan — arsip)
+### Architecture boundaries
+- `engine/` is pure Go: no Wails imports, no knowledge of UI, settings files, or the OS tray.
+- Wails-specific code lives only in `internal/app/` (services) and `main.go`.
+- The frontend never contains download logic; it calls services and listens to events.
 
-```sh
-wails3 init -n tradio -t vue
-cd tradio
-go mod edit -module github.com/regnoz202/tradio
-```
+### Tests
+- `go test -race ./...` and `npm run test` (Vitest) must pass before any phase is considered done.
+- Coverage: `engine/` ≥ 90% statements, other Go packages ≥ 75%, frontend stores/utils ≥ 80%.
+- Every bug fix starts with a failing test that reproduces it.
 
-Setelah init:
-1. Hapus contoh service bawaan template (mis. `greetservice.go`) dan pemakaiannya di frontend.
-2. Buat struktur folder di bawah (folder kosong diberi `.gitkeep` / `doc.go`).
-3. Pastikan `wails3 dev` jalan dan menampilkan jendela kosong berjudul "Tradio".
-
-## Struktur Folder Target
-
-```
-tradio/
-├── CLAUDE.md
-├── LICENSE                 # MIT
-├── README.md
-├── go.mod / go.sum
-├── main.go                 # entry Wails: bikin app, window, tray, register service
-├── Taskfile.yml            # bawaan Wails v3
-├── build/                  # config build & icon per OS (bawaan Wails v3)
-├── engine/                 # CORE download — Go murni, TANPA import Wails/UI
-│   └── doc.go
-├── internal/
-│   ├── app/                # service yang di-expose ke frontend (jembatan engine ↔ UI)
-│   └── config/             # load/save setting user (JSON di user config dir)
-├── cmd/
-│   └── tradio-cli/            # CLI untuk menguji engine tanpa GUI
-│       └── main.go
-├── frontend/               # Vue 3 + TS (bawaan template)
-    └── src/
-```
-
-### Aturan Arsitektur (wajib)
-
-- `engine/` **tidak boleh** import `github.com/wailsapp/...` atau apa pun dari `internal/app`.
-  Engine harus bisa dipakai dari CLI, GUI, atau sidecar lain tanpa perubahan.
-- Komunikasi engine → UI lewat channel/callback event yang didefinisikan di `engine/`;
-  `internal/app` yang meneruskannya ke frontend via event Wails.
-- Frontend hanya memanggil method service di `internal/app` (bindings hasil generate),
-  tidak ada logika download di JS.
-
-## Perintah Harian
+## Commands
 
 ```sh
-wails3 dev                  # dev mode + hot reload frontend
-wails3 build                # build release → bin/
-wails3 package              # installer/bundle sesuai OS
-wails3 generate bindings    # regenerate binding TS setelah ubah method service
-go run ./cmd/tradio-cli <url>  # uji engine tanpa GUI (setelah engine ada)
-go test ./...               # test semua package Go
-go vet ./...
+wails3 dev                         # run the app with hot reload
+wails3 build                       # release build → bin/
+wails3 package                     # installers per OS
+wails3 generate bindings           # after changing service methods
+go test -race -cover ./...         # all Go tests
+go test -run TestIntegrity -count=3 ./engine/...   # repeat integrity tests to catch flakiness
+npm --prefix frontend run test     # Vitest
+npm --prefix frontend run typecheck
+go vet ./... && staticcheck ./...
 ```
 
-Build release ringan:
-- Windows: `-ldflags="-H windowsgui -s -w"` (sudah diatur via Taskfile; cek jangan sampai hilang)
-- Semua OS: flag `-s -w` untuk strip symbol.
+## Working agreement
 
-## Lisensi
-
-Seluruh repo (engine, app, frontend) berlisensi **MIT**.
-- `LICENSE` di root berisi teks standar MIT License (https://opensource.org/license/mit)
-  dengan baris `Copyright (c) 2026 regnoz202`. Jangan ubah isi teks lainnya.
-- Setiap file source baru (`.go`, `.ts`, `.vue`, `.js`) diawali header SPDX:
-  ```go
-  // SPDX-License-Identifier: MIT
-  // Copyright (c) 2026 regnoz202
-  ```
-  Untuk `.vue`, taruh dalam komentar HTML di baris pertama: `<!-- SPDX-License-Identifier: MIT -->`.
-- `package.json` set `"license": "MIT"`.
-- Sebelum menambah dependensi baru, cek lisensinya agar seluruh project tetap bisa dirilis sebagai MIT:
-  - **OK:** MIT, BSD-2/3-Clause, Apache-2.0, ISC, Zlib, Unlicense/CC0
-  - **Hati-hati (tanya dulu):** MPL-2.0 (boleh dipakai, tapi modifikasi file MPL tetap MPL);
-    LGPL (Go link statis → kewajiban LGPL sulit dipenuhi, hindari)
-  - **TIDAK:** GPL, AGPL, SSPL, lisensi proprietary / non-komersial
-- README mencantumkan bagian "License" yang menyebut MIT.
-
-## Konvensi Kode
-
-- Go: `gofmt` + `go vet` wajib bersih. Error dibungkus dengan konteks: `fmt.Errorf("open segment %d: %w", i, err)`.
-- Tidak ada panic di jalur normal; panic hanya untuk bug programmer.
-- Semua operasi jaringan/disk menerima `context.Context`.
-- Nama package pendek, lowercase, tanpa underscore.
-- Frontend: Vue `<script setup lang="ts">`, Composition API, tanpa library UI besar.
-- Komentar & commit message boleh bahasa Indonesia atau Inggris, konsisten per file.
-
-## Aturan Teknis yang Sudah Diputuskan (untuk fase berikutnya)
-
-Dicatat sekarang supaya tidak dilanggar saat setup dasar `http.Client`:
-- **Paksa HTTP/1.1** di `http.Transport` (`TLSNextProto` = map kosong). HTTP/2 menggabungkan
-  semua request ke 1 koneksi TCP dan menghilangkan manfaat multi-koneksi.
-- Reuse koneksi: set `MaxConnsPerHost` & `MaxIdleConnsPerHost` ≥ jumlah koneksi maksimum.
-- Tulis data **streaming langsung ke disk** (`io.CopyBuffer` + `WriteAt`), jangan tampung segmen di RAM.
-- Event progress ke UI di-throttle (±10x/detik).
-- Saat jendela ditutup ke tray: **destroy** window WebView (bukan hide) agar RAM turun; engine tetap jalan.
-
-## CI
-
-Ditunda — GitHub Actions di akun owner masih bermasalah. Jangan tambahkan workflow CI
-sampai owner meminta. Verifikasi dilakukan lokal (`go vet ./...`, `go test ./...`, `wails3 build`).
-
-## Definition of Done — Fase Setup
-
-- [ ] `wails3 doctor` bersih di mesin dev
-- [ ] `wails3 dev` membuka jendela "Tradio" kosong tanpa error
-- [ ] Struktur folder sesuai di atas, contoh `greetservice` sudah dihapus
-- [ ] `go vet ./...` dan `go test ./...` lulus
-- [ ] `wails3 build` menghasilkan binary di `bin/`
-- [ ] `README.md` berisi cara install prasyarat & menjalankan dev mode
-- [ ] `LICENSE` (MIT) ada di root, header SPDX ada di semua file source
-
-## Yang Belum Diputuskan (jangan diasumsikan)
-
-- Penyimpanan state download (file JSON vs SQLite)
-- Integrasi browser (extension + native messaging / HTTP localhost)
-- Nama final aplikasi & icon
+- Work phase by phase from `docs/BUILD_PLAN.md`. Finish a phase (code + tests green) before starting the next.
+- After each phase, update the checklist in `docs/BUILD_PLAN.md` and add any decisions to `docs/DECISIONS.md`.
+- Do not add features that are not in `docs/SPEC.md`. Suggest them in `docs/DECISIONS.md` under "Ideas".
+- License: MIT (`LICENSE` at repo root). No license header comments in source files.
